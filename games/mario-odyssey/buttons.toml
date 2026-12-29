@@ -1,0 +1,158 @@
+# What shows buttons in this game, for nx2j buttons (engines/nintendoware/pictures.py has the keys).
+
+# Every button in its texts, menus and hints is a glyph of this font, the same one in each language.
+[[font]]
+files = "LocalizedData/*/LayoutData/FontData.szs"
+name = "DeviceFont80.bffnt"
+
+# "Pro Controller", which stands beside the picture of the controller in the player's hands, in every language
+[[words]]
+files = "LocalizedData/*/MessageData/SystemMessage.szs"
+name = "PadStyle.msbt"
+labels = ["FullKeyJoyCon", "FullKeyJoyConR"]
+words = { Pro = "PS4" }
+
+[[words]]
+files = "LocalizedData/*/MessageData/SystemMessage.szs"
+name = "GlossarySystem.msbt"
+labels = ["JoyCon_R_00"]
+words = { Pro = "PS4" }
+
+# The screen at every start: hands with Joy-Con, the other ways to hold a Switch, and how to put the straps on
+[[picture]]
+files = "LayoutData/BootLoading.szs"
+name = "MyControllerJoyCon^w"
+draw = "pad"
+back = ["#ffffff", "#ffffff", "#ffffff", "#fdfdfd", "#e9e9e9", "#cfcfcf", "#b4b4b4"]
+room = 0.66
+middle = 0.43
+
+[[picture]]
+files = "LayoutData/BootLoading.szs"
+name = "MyControllerOther^w"
+draw = ["options", "touchpad"]
+back = ["#ffffff"]
+colour = "#3c3e46"
+
+[[picture]]
+files = "LayoutData/BootLoading.szs"
+name = "MyControllerStrap^w"
+draw = "pad"
+press = ["L3", "R3"]
+back = ["#ab9a00"]
+room = 0.92
+
+# The page before two play: two hands with a Joy-Con each, cut out of white and red
+[[picture]]
+files = "LayoutData/ControllerGuideMulti.szs"
+name = "NyImageMulti00^w"
+draw = "pad"
+
+[[picture]]
+files = "LayoutData/ControllerGuideMulti.szs"
+name = "NyImageMulti01^w"
+draw = "pad"
+
+[[words]]
+files = "LocalizedData/*/MessageData/LayoutMessage.szs"
+name = "ControllerGuideMulti.msbt"
+labels = ["ControllerGuideMulti_Guide01"]
+words = { "Joy-Con을" = "DS4를", Joy-Con = "DS4" }
+
+# What it says to the pictures of the start. A text has to fit in the place of the old one; <0.2:3200> and <0.2:6400>:
+# half size, full size
+[[text]]
+files = ["LocalizedData/EUen/MessageData/LayoutMessage.szs", "LocalizedData/USen/MessageData/LayoutMessage.szs"]
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Play with the DUALSHOCK 4 controller.\n<0.2:3200>The game shows its buttons.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: Menu / Touchpad: Map"
+BootLoading_Guide01 = "Press L3 and R3 together\nto open the quick menu:\npicture, speed and\nbutton settings."
+
+[[text]]
+files = "LocalizedData/EUde/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Spiele mit dem DUALSHOCK 4-Controller.\n<0.2:3200>Das Spiel zeigt seine Tasten an.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: Menü / Touchpad: Karte"
+BootLoading_Guide01 = "Drücke L3 und R3 zugleich,\num das Schnellmenü zu öffnen:\nBild, Geschwindigkeit und\nTasten."
+
+[[text]]
+files = "LocalizedData/EUes/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Juega con el mando DUALSHOCK 4.\n<0.2:3200>El juego muestra sus botones.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: menú / Panel táctil: mapa"
+BootLoading_Guide01 = "Pulsa L3 y R3 a la vez para\nabrir el menú rápido: imagen,\nvelocidad y botones."
+
+[[text]]
+files = "LocalizedData/USes/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Juega con el control DUALSHOCK 4.\n<0.2:3200>El juego muestra sus botones.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: menú / Panel táctil: mapa"
+BootLoading_Guide01 = "Oprime L3 y R3 a la vez para\nabrir el menú rápido: imagen,\nvelocidad y botones."
+
+[[text]]
+files = ["LocalizedData/EUfr/MessageData/LayoutMessage.szs", "LocalizedData/USfr/MessageData/LayoutMessage.szs"]
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Jouez avec la manette DUALSHOCK 4.\n<0.2:3200>Le jeu affiche ses touches.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS : menu / Pavé tactile : carte"
+BootLoading_Guide01 = "Appuyez sur L3 et R3 à la fois\npour ouvrir le menu rapide :\nimage, vitesse et touches."
+
+[[text]]
+files = "LocalizedData/EUit/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Gioca con il controller DUALSHOCK 4.\n<0.2:3200>Il gioco mostra i suoi tasti.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: menu / Touchpad: mappa"
+BootLoading_Guide01 = "Premi L3 e R3 insieme per\naprire il menu rapido:\nimmagine, velocità e tasti."
+
+[[text]]
+files = "LocalizedData/EUnl/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Speel met de DUALSHOCK 4-controller.\n<0.2:3200>De game toont de knoppen ervan.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: menu / Touchpad: kaart"
+BootLoading_Guide01 = "Druk L3 en R3 tegelijk in\nvoor het snelmenu: beeld,\nsnelheid en knoppen."
+
+[[text]]
+files = "LocalizedData/EUru/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "Играйте с контроллером DUALSHOCK 4.\n<0.2:3200>Игра показывает его кнопки.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: меню / Сенсорная панель: карта"
+BootLoading_Guide01 = "Нажмите L3 и R3 вместе,\nчтобы открыть быстрое меню:\nизображение, скорость, кнопки."
+
+[[text]]
+files = "LocalizedData/JPja/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "DUALSHOCK 4で 遊べます\n<0.2:3200>画面には そのボタンが 表示されます<0.2:6400>"
+BootLoading_GuideB = "OPTIONS：メニュー / タッチパッド：マップ"
+BootLoading_Guide01 = "L3とR3を 同時に 押すと\nクイックメニューが 開きます"
+
+[[text]]
+files = "LocalizedData/KRko/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "DUALSHOCK 4로 플레이할 수 있습니다.\n<0.2:3200>화면에 이 컨트롤러의 버튼이 표시됩니다.<0.2:6400>"
+BootLoading_GuideB = "OPTIONS: 메뉴 / 터치: 지도"
+BootLoading_Guide01 = "L3와 R3를 동시에 누르면\n빠른 메뉴가 열립니다."
+
+[[text]]
+files = "LocalizedData/CNzh/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "使用DUALSHOCK 4游玩。\n<0.2:3200>画面显示其按键。<0.2:6400>"
+BootLoading_GuideB = "菜单 / 地图"
+BootLoading_Guide01 = "同时按下L3和R3，\n打开快捷菜单。"
+
+[[text]]
+files = "LocalizedData/TWzh/MessageData/LayoutMessage.szs"
+name = "BootLoading.msbt"
+[text.texts]
+BootLoading_Guide00 = "使用DUALSHOCK 4遊玩\n<0.2:3200>畫面顯示其按鍵<0.2:6400>"
+BootLoading_GuideB = "選單 / 地圖"
+BootLoading_Guide01 = "同時按下L3和R3，\n開啟快速選單。"

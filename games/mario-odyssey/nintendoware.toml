@@ -1,0 +1,316 @@
+# What the game's files do not say about its shaders and pipelines (engines/nintendoware/README.md).
+
+# The material option that holds the number of bones per vertex.
+skin_option = "cSkinWeightNum"
+
+# The archive of an object names the lists of its effects, and those the effects.
+effect_names = { objects = "InitEffect.byml", lists = "EffectData/" }
+
+# The archives of the scenes: they name their objects, and the effects that belong to none.
+scenes = "StageData/*.szs"
+
+# In handheld mode the opaque pass has one more target: how far each pixel has moved since the picture before, from which
+# half of each new one is taken.
+[[handheld]]
+colours = [122, 78, 76, 37]
+more = [78]
+
+# What it changes on models that are on the screen: they are drawn with another program from one picture to the next.
+[[changes]]                                 # the body of what has just been captured
+choose = { enable_compose_capture = "1" }
+
+[[changes]]                                 # all of a scene while a dinosaur leaves its footprints
+choose = { enable_compose_footprint = "2" }
+
+[[changes]]                                 # clothes that get wet or dirty
+choose = { enable_add_stain_proc_texture_3d = "1" }
+
+[[changes]]                                 # scenes of 30 pictures a second: these are not put together from two
+choose = { is_output_motion_vec = "0" }
+handheld = false
+file = false
+
+[[changes]]                                 # rain on everything (GraphicsPreset.szs: ProgrammableTextureType)
+choose = { compose_prog_texture0 = "1" }
+scenes = ["StageData/CityWorldHomeStage*.szs", "StageData/ShootingCity*.szs", "StageData/RevengeMofumofuStage*.szs"]
+
+[[changes]]                                 # reflections of a room (IsEnableParallax there)
+choose = { enable_parallax_cubemap = "1" }
+scenes = ["StageData/PeachWorldCastleStage*.szs"]
+
+# The renderer's passes. The targets of the opaque one: light, normals, linear depth and roughness, base colour.
+[[passes]]                                  # opaque objects, also from afar
+materials = "alRenderMaterial"
+when = { cRenderType = "0" }
+choose = { is_output_motion_vec = "1", material_lod_level = ["0", "1"] }
+bound = { material_lod_level = "0" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+
+[[passes]]                                  # see-through ones that are lit later with the rest
+materials = "alRenderMaterial"
+when = { cRenderType = "1", deferred_xlu = "BcNrmLbuf" }
+choose = { is_output_motion_vec = "1" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[1, 6, 7, 0, 6, 7, 0, 15], [1, 6, 7, 0, 6, 7, 0, 15], [0, 0, 0, 0, 0, 0, 0, 0], [1, 6, 7, 0, 6, 7, 0, 7]]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "1", deferred_xlu = "Lbuf" }
+choose = { is_output_motion_vec = "1" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[1, 6, 7, 0, 6, 7, 0, 15], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "1", deferred_xlu = "FootPrint" }
+choose = { is_output_motion_vec = "1" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[1, 0, 7, 0, 6, 7, 0, 15], [1, 6, 7, 0, 6, 7, 0, 3], [0, 0, 0, 0, 0, 0, 0, 0], [1, 0, 3, 0, 6, 7, 0, 7]]
+
+[[passes]]                                  # see-through ones that are lit at once
+materials = "alRenderMaterial"
+when = { cRenderType = "3", forward_xlu = "Blend" }
+choose = { is_output_motion_vec = "1" }
+colours = [122]
+depth = 126
+clamp = 2
+blend = [[1, 6, 7, 0, 0, 1, 0, 15]]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "3", forward_xlu = "Add" }
+choose = { is_output_motion_vec = "1" }
+colours = [122]
+depth = 126
+clamp = 2
+blend = [[1, 6, 1, 0, 0, 1, 0, 15]]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "3", forward_xlu = "Opa" }
+choose = { is_output_motion_vec = "1" }
+colours = [122]
+depth = 126
+clamp = 2
+
+[[passes]]                                  # an object by itself, for a picture of it: few ever are
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "0" }
+choose = { cRenderType = "3", is_use_forward_ggx_specular = "1", is_use_forward_shadow_buffer = "1", is_output_motion_vec = "1" }
+colours = [97]
+depth = 126
+clamp = 2
+
+[[passes]]
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "3", forward_xlu = "Blend" }
+choose = { is_use_forward_ggx_specular = "1", is_use_forward_shadow_buffer = "1", is_output_motion_vec = "1" }
+colours = [97]
+depth = 126
+clamp = 2
+blend = [[1, 6, 7, 0, 0, 1, 0, 15]]
+
+[[passes]]                                  # one in the menu and one that is shown to the player
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "0" }
+choose = { cRenderType = "3", is_use_forward_ggx_specular = "1", is_output_motion_vec = "1" }
+colours = [100]
+depth = 126
+clamp = 2
+
+[[passes]]
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "0" }
+choose = { cRenderType = "3", is_use_forward_ggx_specular = "1", is_output_motion_vec = "1" }
+colours = [122]
+depth = 126
+clamp = 2
+
+[[passes]]                                  # its depth before
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "0" }
+model = "alRenderDepthOnly"
+colours = [122]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1" }
+model = "alRenderDepthOnly"
+choose = { alphamask_mode = ["1", "2", "3"] }
+take = { enable_tex_srt = "fuv0_mtx", is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+colours = [122]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]                                  # the depth of opaque objects before their colours; some fade by dithering
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "0", disable_z_pre_pass = "false" }
+model = "alRenderDepthOnly"
+choose = { cIsEnableDither = ["0", "1"] }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]                                  # the same with holes, which are in the base colour's alpha or in the fifth
+materials = "alRenderMaterial"              # texture of the material, there by itself or times the vertices' colours
+when = { cRenderType = "0", enable_alphamask = "1", disable_z_pre_pass = "false", o_alpha = "10" }
+model = "alRenderDepthOnly"
+choose = { cIsEnableDither = ["0", "1"], alphamask_mode = "1" }
+take = { enable_tex_srt = "fuv0_mtx", is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1", disable_z_pre_pass = "false", o_alpha = "54", enable_uniform4_mul_vtxcolor = "0" }
+model = "alRenderDepthOnly"
+choose = { cIsEnableDither = ["0", "1"], alphamask_mode = "2" }
+take = { enable_tex_srt = "fuv0_mtx", is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1", disable_z_pre_pass = "false", o_alpha = "54", enable_uniform4_mul_vtxcolor = "1" }
+model = "alRenderDepthOnly"
+choose = { cIsEnableDither = ["0", "1"], alphamask_mode = "3" }
+take = { enable_tex_srt = "fuv0_mtx", is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]                                  # holes that come from elsewhere
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1", disable_z_pre_pass = "false" }
+model = "alRenderDepthOnly"
+choose = { cIsEnableDither = ["0", "1"], alphamask_mode = ["1", "2", "3"], enable_tex_srt = ["0", "1"] }
+take = { is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 0]]
+
+[[passes]]                                  # shadows, of a lamp and of the sun
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "0" }
+model = "alRenderDepthOnly"
+depth = 126
+clamp = [2, 3]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1", o_alpha = "10" }
+model = "alRenderDepthOnly"
+choose = { alphamask_mode = "1" }
+take = { enable_tex_srt = "fuv0_mtx", is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+depth = 126
+clamp = [2, 3]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1", o_alpha = "54", enable_uniform4_mul_vtxcolor = "0" }
+model = "alRenderDepthOnly"
+choose = { alphamask_mode = "2" }
+take = { enable_tex_srt = "fuv0_mtx", is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+depth = 126
+clamp = [2, 3]
+
+[[passes]]
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1", o_alpha = "54", enable_uniform4_mul_vtxcolor = "1" }
+model = "alRenderDepthOnly"
+choose = { alphamask_mode = "3" }
+take = { enable_tex_srt = "fuv0_mtx", is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+depth = 126
+clamp = [2, 3]
+
+[[passes]]
+guess = true
+materials = "alRenderMaterial"
+when = { cRenderType = "0", enable_alphamask = "1" }
+model = "alRenderDepthOnly"
+choose = { alphamask_mode = ["1", "2", "3"], enable_tex_srt = ["0", "1"] }
+take = { is_mul_base_color_vertex_color = "enable_base_color_mul_color" }
+depth = 126
+clamp = [2, 3]
+
+[[passes]]                                  # which pixels are an object's, and what is seen of it through others
+materials = "alRenderMaterial"
+model = "alRenderMask"
+colours = [100]
+depth = 126
+clamp = 2
+blend = [[0, 0, 0, 0, 0, 0, 0, 1]]
+
+[[passes]]
+materials = "alRenderMaterial"
+model = "alRenderSilhouette"
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+blend = [[1, 1, 0, 0, 6, 7, 0, 7], [0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 6, 7, 0, 7]]
+
+[[passes]]
+materials = "alRenderSky"
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+
+[[passes]]
+materials = "alRenderCloudLayer"
+colours = [122]
+depth = 126
+clamp = 2
+blend = [[1, 6, 7, 0, 0, 1, 0, 15]]
+
+# Effects, by the number an emitter has of the way it is drawn.
+[[effects]]                                 # with the opaque objects
+paths = [0, 6, 7, 10, 11]
+colours = [122, 78, 76, 37]
+depth = 126
+clamp = 2
+
+[[effects]]                                 # their shadows
+paths = [7, 11]
+stage = 1
+depth = 126
+clamp = 2
+
+[[effects]]
+paths = [1, 2, 5, 8, 9]
+colours = [122]
+depth = 126
+clamp = 2
+blends = [[1, 6, 7, 0, 6, 7, 0, 15], [1, 6, 1, 0, 6, 1, 0, 15]]
+
+[[effects]]                                 # into a picture of half the size
+paths = [12]
+colours = [97]
+depth = 126
+clamp = 2
+blends = [[1, 6, 7, 0, 0, 7, 0, 15]]

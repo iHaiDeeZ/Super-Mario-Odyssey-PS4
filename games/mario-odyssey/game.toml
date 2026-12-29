@@ -1,0 +1,55 @@
+# SUPER MARIO ODYSSEY, an NX2Jaguar project. All keys, their meaning and their defaults: docs/PROFILE.md in NX2Jaguar.
+# Your own dump stays where it is. game.local.toml, which git ignores, names its folders on this PC.
+[game]
+id = "smo"
+name = "SUPER MARIO ODYSSEY"
+short = "SMO"
+about = "Switch version"
+engine = "nintendoware"      # where the shaders are found ahead of time
+
+[modules]                    # the only build the recompiled code is for; checked before every lift
+main = "b424be150a8e7d78701cbe7a439d9ebf"
+subsdk0 = "93ff8252d975adf07230cb86c83301c53f2804df"
+sdk = "fcf93a41b08c5193a1410d262602dc621617c56f"
+
+[lift]
+jobs = 5                     # 16 GB of memory in the PC
+# Every heap takes its lock, also those that the game makes without one because only threads of one core use them: here
+# those run at the same time, and two of them got the same block. The heap's constructor takes the caller's choice with
+# `csel w8, w8, w9, ne` (w8: the flags with the lock's bit); without that instruction the bit is always set.
+words = { main = { "0x954ea4" = [0x1a891108, 0xd503201f] } }
+fpcr = "default"             # only the SDK's fesetround and fesetenv write it, and nothing calls them
+by_convention = true         # guest registers stay in host registers across calls
+nan = "any"                  # no test of each result for the sign of a NaN
+fma = "double"               # sums of products in double precision; not "split": sinf then returns more than 1
+native = "native.c"          # its hottest functions, written again in C
+
+[boot]
+mode = "auto"                # nnsdk when the program has the SDK's start code, else entry
+cores = "turns"              # its file loader shares lists between threads of core 0 without a lock
+# intro = "mine.film"        # a film of your own that plays while the game loads; tools/make_film.py makes one
+
+[sound]
+# A cutscene holds all sound in a pause as soon as its picture is 5 frames behind the music, for as many frames.
+late_pause = { main = [0x581410, 0xe8698f] }
+
+[files]
+ahead_mib = 512              # a world is 480 MiB in 800 files, read one after another; 1.5 GiB of memory stay free
+
+[services]
+absent = []                  # services the program asks for and may do without
+
+[gfx]
+new_pipelines = "objects"    # a new scene fills up within a second or two; it does not stand still for seconds
+shaders_in_memory = true     # 291 MiB; a new place asks for up to 150 of them at once, a seek each
+
+[settings]
+fps_position = "bottom_left" # the coins are at the top left, the hearts and the compass at the top right
+
+[ps4]
+title_id = "SMOX29172"
+version = "00.08"
+data = "package"             # one package of 5.7 GiB and nothing to copy beside it
+# These belong together and are made in this order: nx2j shaders pack, pipelines, engine recipes, ahead, driver-cache.
+require = ["shader_pack", "pipelines", "ahead", "driver_cache"]
+env = { NX2J_MAINCOPY = 1 }  # its frame calls 230 recordings, one inside the other: 1 MB less to copy
